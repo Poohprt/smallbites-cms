@@ -13,20 +13,16 @@ export default function Home() {
     <>
       <header className="topnav">
         <span className="topnav-logo">SmallBites</span>
-        <nav>
-          <a href="#latest">Latest</a>
-          <a href="#about">About</a>
-        </nav>
       </header>
 
       <main>
-        <section className="hero">
-          <div className="hero-bg-grid" aria-hidden="true" />
+        <section className="hero" style={{ backgroundImage: "url(/Hero.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="hero-content">
             <span className="hero-label">Bite-sized food science</span>
             <h1>SmallBites.</h1>
             <div className="hero-cta">
-              <a href="#latest" className={cn(buttonVariants({ variant: "outline" }))}>Read latest</a>
+              <a href="#latest" className={cn(buttonVariants({ variant: "outline" }), "hero-btn")}>Read latest</a>
             </div>
           </div>
         </section>
@@ -44,7 +40,16 @@ export default function Home() {
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {posts.map((post) => (
                   <Link key={post.slug} href={`/blog/${post.slug}`} className="group block">
-                    <Card className="h-full transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+                    <Card className="h-full overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+                      <div className="aspect-[16/9] overflow-hidden bg-muted flex items-center justify-center">
+                        {post.image ? (
+                          <img src={post.image} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                        ) : (
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-muted-foreground/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                          </svg>
+                        )}
+                      </div>
                       <CardContent className="flex h-full flex-col p-6">
                         <h3 className="mb-2 text-base font-semibold leading-snug tracking-tight group-hover:text-[#c95a41] transition-colors">
                           {post.title}
@@ -66,26 +71,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="about-section py-[clamp(64px,10vw,120px)] scroll-mt-20">
-          <div className="mx-auto max-w-(--container) px-7">
-            <div className="about-grid">
-              <div>
-                <h2>Where content meets simplicity.</h2>
-                <p className="about-text">This CMS is built on the idea that managing content shouldn't require a database. Posts live as Markdown files, are parsed at build time, and served as a fast static site with Next.js.</p>
-                <p className="about-text" style={{ marginTop: 12 }}>No complex setup. Just write, publish, and go.</p>
-              </div>
-              <div>
-                <Card className="border-(--border) rounded-[20px]" style={{ background: "rgba(201, 90, 65, 0.08)" }}>
-                  <CardContent className="p-10">
-                    <h3 className="mb-2 text-[22px] font-bold tracking-tight">{posts.length} posts published</h3>
-                    <p className="mb-6 text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>{categories.length} categories organized. Start writing today.</p>
-                    <Link href="/admin" className={cn(buttonVariants({ variant: "default" }))}>Go to dashboard</Link>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="pagefoot">

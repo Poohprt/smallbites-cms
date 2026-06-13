@@ -169,34 +169,26 @@
   @apply relative flex min-h-screen place-items-center overflow-hidden px-7 pt-[120px] pb-20 text-center;
 }
 
-.hero-bg-grid {
+.hero-overlay {
   @apply absolute inset-0;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
-}
-
-.dark .hero-bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
 }
 
 .hero-content {
-  @apply relative z-10 mx-auto max-w-[680px];
+  @apply relative z-10 mx-auto max-w-[680px] text-white;
 }
 
 .hero-label {
   @apply mb-6 inline-block rounded-full border px-4 py-1.5 text-[12px] font-semibold uppercase tracking-widest;
-  color: #c95a41;
-  border-color: rgba(201, 90, 65, 0.25);
+  color: #fff;
+  border-color: #c95a41;
+  background: #c95a41;
 }
 
 .hero h1 {
   @apply font-extrabold leading-[1.04] tracking-tighter;
   font-size: clamp(44px, 8vw, 88px);
-  color: var(--foreground);
+  color: #fff;
 }
 
 .hero p {
@@ -206,6 +198,17 @@
 
 .hero-cta {
   @apply mt-9 flex flex-wrap justify-center gap-3;
+}
+
+.hero-btn {
+  color: #000 !important;
+  border-color: #000 !important;
+}
+
+.hero-btn:hover {
+  background: #c95a41 !important;
+  border-color: #c95a41 !important;
+  color: #fff !important;
 }
 
 /* ── Marquee ── */
@@ -240,29 +243,6 @@
 
 
 /* ── About section ── */
-.about-section {
-  @apply border-t;
-  border-color: var(--border);
-}
-
-.about-grid {
-  @apply grid gap-[60px] items-start;
-  grid-template-columns: 1fr 1fr;
-}
-
-.about-grid h2 {
-  @apply mb-5 font-bold leading-tight tracking-tight;
-  font-size: clamp(28px, 3.5vw, 42px);
-}
-
-.about-text {
-  @apply mt-5 text-[15px] leading-relaxed;
-  color: var(--muted-foreground);
-}
-
-@media (max-width: 768px) {
-  .about-grid { grid-template-columns: 1fr; }
-}
 
 /* ── Footer ── */
 .pagefoot {

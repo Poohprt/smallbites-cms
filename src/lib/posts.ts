@@ -12,6 +12,7 @@ export interface PostMeta {
   date: string
   category?: string
   tags?: string[]
+  image?: string
   published: boolean
 }
 
@@ -44,6 +45,7 @@ export function getPosts(): Post[] {
       date: data.date || new Date().toISOString(),
       category: data.category || "",
       tags: data.tags || [],
+      image: data.image || "",
       published: data.published !== false,
       content,
     }
@@ -72,6 +74,7 @@ export function getPost(slug: string): Post | null {
     date: data.date || new Date().toISOString(),
     category: data.category || "",
     tags: data.tags || [],
+    image: data.image || "",
     published: data.published !== false,
     content,
   }

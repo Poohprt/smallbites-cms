@@ -1,6 +1,7 @@
 ---
 title: Welcome to Pooh's CMS
 description: A quick introduction to your new headless CMS built with Next.js
+image: /Bubble.jpg
 date: '2026-06-13T07:57:45.955Z'
 category: technology
 tags:
