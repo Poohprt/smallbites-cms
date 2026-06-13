@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Technology",
+    "slug": "technology"
+  },
+  {
+    "name": "Design",
+    "slug": "design"
+  },
+  {
+    "name": "Business",
+    "slug": "business"
+  },
+  {
+    "name": "Research",
+    "slug": "research"
+  }
+]

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Ingredient - A newsletter about functional food discovery</title>
+  <meta name="description" content="A weekly newsletter about the science of functional food: bioactive compounds, gut microbiome research, novel ingredients, and the future of what we eat." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid #c95a41; outline-offset: 3px; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    p { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .char-reveal span { transform: none !important; opacity: 1 !important; }
+      .post-row { transform: none !important; opacity: 1 !important; }
+    }
+
+    :root {
+      --accent: #c95a41;
+      --accent-fill: #7a2e1e;
+      --accent-soft: rgba(201,90,65,0.08);
+      --fg: #1d1d1f;
+      --bg: #f5f5f7;
+      --surface: #fff;
+      --muted: rgba(0,0,0,0.5);
+      --border: rgba(0,0,0,0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1a1a1e;
+        --fg: #e8e8ed;
+        --muted: rgba(255,255,255,0.5);
+        --border: rgba(255,255,255,0.08);
+        --accent-soft: rgba(201,90,65,0.15);
+        --accent-fill: var(--accent);
+      }
+      body { background: var(--bg); color: var(--fg); }
+      .topnav { background: rgba(17,17,19,0.85); border-bottom-color: var(--border); }
+      .topnav nav a { color: var(--muted); }
+      .topnav nav a:hover { color: var(--fg); }
+      .hero-bg-grid { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); }
+      .hero p { color: var(--muted); }
+      .hero-cta .btn-secondary { border-color: var(--border); color: var(--muted); }
+      .hero-cta .btn-secondary:hover { border-color: rgba(255,255,255,0.3); color: var(--fg); }
+      .marquee-wrap { border-color: var(--border); }
+      .marquee-track span { color: var(--muted); }
+      .marquee-track strong { color: rgba(255,255,255,0.6); }
+      .post-row { border-color: var(--border); }
+      .post-row-excerpt { color: var(--muted); }
+      .post-row-tag { border-color: var(--border); color: var(--muted); }
+      .about-section { border-color: var(--border); }
+      .about-text { color: var(--muted); }
+      .subscribe-card { background: var(--accent-soft); border-color: var(--border); }
+      .subscribe-card p { color: var(--muted); }
+      .subscribe-form input { background: rgba(255,255,255,0.06); border-color: var(--border); color: var(--fg); }
+      .subscribe-form input::placeholder { color: rgba(255,255,255,0.25); }
+      .subscribe-footnote { color: var(--muted); }
+      .pagefoot { border-color: var(--border); color: var(--muted); }
+      .pagefoot a { color: var(--muted); }
+      .pagefoot a:hover { color: var(--fg); }
+    }
+
+    .container { max-width: 1120px; margin-inline: auto; padding-inline: 28px; }
+    .section { padding-block: clamp(64px, 10vw, 120px); scroll-margin-top: 80px; }
+    [id] { scroll-margin-top: 80px; }
+
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* ── Top nav ── */
+    .topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 28px;
+      background: rgba(245,245,247,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-logo { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+    .topnav-logo em { font-style: normal; color: var(--accent); }
+    .topnav nav { display: flex; gap: 28px; }
+    .topnav nav a { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; transition: color 0.2s; }
+    .topnav nav a:hover { color: var(--fg); }
+    .topnav-subscribe {
+      padding: 8px 18px;
+      border-radius: 6px;
+      background: var(--accent-fill);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .topnav-subscribe:hover { background: var(--accent); }
+    @media (max-width: 640px) {
+      .topnav nav, .topnav .topnav-subscribe { display: none; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 120px 28px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-label {
+      display: inline-block;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(201,90,65,0.25);
+      padding: 6px 16px; border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 8vw, 88px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+    }
+    .hero p {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 44ch;
+      margin-inline: auto;
+    }
+    .hero-cta { margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-cta .btn-primary {
+      padding: 14px 32px;
+      border-radius: 8px;
+      background: var(--accent-fill);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .hero-cta .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(201,90,65,0.25); }
+    .hero-cta .btn-secondary {
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hero-cta .btn-secondary:hover { border-color: rgba(0,0,0,0.3); color: var(--fg); }
+
+    /* ── Marquee ── */
+    .marquee-wrap {
+      overflow: hidden;
+      padding-block: 32px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: marquee 40s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track span {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .marquee-track strong { color: var(--fg); font-weight: 500; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── Post list (editorial) ── */
+    .post-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 32px;
+      padding-block: 28px;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .post-row:first-child { border-top: 1px solid var(--border); }
+    .post-row-meta { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); font-weight: 600; padding-top: 4px; }
+    .post-row-body h2 {
+      font-size: 20px;
+      font-weight: 640;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--fg);
+    }
+    .post-row-body h2 a { transition: color 0.2s; }
+    .post-row-body h2 a:hover { color: var(--accent); }
+    .post-row-excerpt {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 55ch;
+      margin: 0;
+    }
+    .post-row-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .post-row.hidden { opacity: 0; transform: translateY(16px); }
+
+    @media (max-width: 640px) {
+      .post-row { grid-template-columns: 1fr; gap: 8px; }
+      .post-row-meta { padding-top: 0; }
+    }
+
+    /* ── About + newsletter ── */
+    .about-section {
+      border-top: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-grid .char-reveal-wrap { max-width: 36ch; }
+    .char-reveal-wrap h2 {
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .char-reveal {
+      display: inline;
+    }
+    .char-reveal span {
+      display: inline-block;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .char-reveal span.hidden { opacity: 0; transform: translateY(20px) rotateX(20deg); }
+    .char-reveal span.visible { opacity: 1; transform: translateY(0) rotateX(0); }
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .subscribe-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+    }
+    .subscribe-card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .subscribe-card p { font-size: 14px; color: var(--muted); margin: 0 0 24px; line-height: 1.6; }
+    .subscribe-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .subscribe-form input {
+      flex: 1; min-width: 180px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.04);
+      color: var(--fg);
+      font-size: 15px;
+    }
+    .subscribe-form input::placeholder { color: rgba(0,0,0,0.25); }
+    .subscribe-form input:focus { outline: none; border-color: var(--accent); }
+    .subscribe-form button {
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: var(--accent-fill);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .subscribe-form button:hover { background: var(--accent); }
+    .subscribe-footnote { font-size: 12px; color: var(--muted); margin-top: 16px; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Footer ── */
+    .pagefoot {
+      border-top: 1px solid var(--border);
+      padding-block: 40px 64px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pagefoot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .pagefoot a { color: var(--muted); transition: color 0.2s; }
+    .pagefoot a:hover { color: var(--fg); }
+
+    /* ── Responsive extras ── */
+    @media (max-width: 640px) {
+      .topnav { padding: 14px 18px; }
+      .hero { padding-top: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <span class="topnav-logo"><em>The</em> Ingredient</span>
+    <nav>
+      <a href="#latest">Latest</a>
+      <a href="#about">About</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+    <a href="#subscribe" class="topnav-subscribe">Subscribe</a>
+  </header>
+
+  <main>
+    <!-- ── Hero ── -->
+    <section class="hero" data-od-id="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-label">Issue #12</span>
+        <h1>The future is functional.</h1>
+        <p>A weekly newsletter about the science of functional food: bioactive compounds, gut microbiome research, novel ingredients, and the discoveries shaping what's next on our plates.</p>
+        <div class="hero-cta">
+          <a href="#subscribe" class="btn-primary">Get the newsletter</a>
+          <a href="#latest" class="btn-secondary">Read latest</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Marquee ── -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span><strong>Functional foods</strong> <span style="opacity:0.3">|</span> Gut microbiome <span style="opacity:0.3">|</span> <strong>Bioactive compounds</strong> <span style="opacity:0.3">|</span> Fermentation science <span style="opacity:0.3">|</span> <strong>Novel ingredients</strong> <span style="opacity:0.3">|</span> Nutritional biochemistry <span style="opacity:0.3">|</span> <strong>Food as medicine</strong> <span style="opacity:0.3">|</span> Metabolic health <span style="opacity:0.3">|</span> <strong>Sustainable nutrition</strong></span>
+        <span><strong>Functional foods</strong> <span style="opacity:0.3">|</span> Gut microbiome <span style="opacity:0.3">|</span> <strong>Bioactive compounds</strong> <span style="opacity:0.3">|</span> Fermentation science <span style="opacity:0.3">|</span> <strong>Novel ingredients</strong> <span style="opacity:0.3">|</span> Nutritional biochemistry <span style="opacity:0.3">|</span> <strong>Food as medicine</strong> <span style="opacity:0.3">|</span> Metabolic health <span style="opacity:0.3">|</span> <strong>Sustainable nutrition</strong></span>
+      </div>
+    </div>
+
+    <!-- ── Latest posts ── -->
+    <section class="section" data-od-id="latest" id="latest">
+      <div class="container">
+        <div id="postList">
+          <article class="post-row">
+            <div class="post-row-meta">#12<br>5 min</div>
+            <div class="post-row-body">
+              <h2><a href="#">The gut-brain axis and the rise of psychobiotics</a></h2>
+              <p class="post-row-excerpt">How fermented foods and probiotic strains are being studied for mental health applications, from anxiety modulation to cognitive function. Early results suggest the gut-brain connection runs deeper than we thought.</p>
+              <span class="post-row-tag">Microbiome</span>
+            </div>
+          </article>
+          <article class="post-row">
+            <div class="post-row-meta">#11<br>8 min</div>
+            <div class="post-row-body">
+              <h2><a href="#">Polyphenols beyond antioxidants</a></h2>
+              <p class="post-row-excerpt">New research suggests polyphenols influence gene expression and gut bacteria composition in ways we're only beginning to map. A look at the mechanisms behind these ubiquitous plant compounds.</p>
+              <span class="post-row-tag">Biochemistry</span>
+            </div>
+          </article>
+          <article class="post-row">
+            <div class="post-row-meta">#10<br>6 min</div>
+            <div class="post-row-body">
+              <h2><a href="#">Postbiotics: the next frontier</a></h2>
+              <p class="post-row-excerpt">While probiotics get the attention, the metabolites gut bacteria produce may be the real drivers of health outcomes. An overview of postbiotic research and what it means for functional food development.</p>
+              <span class="post-row-tag">Functional foods</span>
+            </div>
+          </article>
+          <article class="post-row">
+            <div class="post-row-meta">#9<br>7 min</div>
+            <div class="post-row-body">
+              <h2><a href="#">How food matrix shapes nutrient bioavailability</a></h2>
+              <p class="post-row-excerpt">Why the structure of food matters as much as its nutrient content. New insights on how processing, cooking methods, and food pairing affect what your body actually absorbs and utilises.</p>
+              <span class="post-row-tag">Food science</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── About + newsletter ── -->
+    <section class="section about-section" data-od-id="about" id="about">
+      <div class="container about-grid">
+        <div class="char-reveal-wrap">
+          <h2>
+            <span class="char-reveal" id="charReveal">
+              Where food meets science.
+            </span>
+          </h2>
+          <p class="about-text">The Ingredient is a weekly newsletter by Mira Chen, a food scientist who spent the last decade researching bioactive compounds and gut microbiome interactions at universities in Tokyo and Boston. Each issue distills one discovery from the world of functional food research, with real studies and no hype.</p>
+          <p class="about-text" style="margin-top:12px;">No ads, no sponsored content. One evidence-backed insight, delivered every Tuesday.</p>
+        </div>
+        <div class="subscribe-card" id="subscribe">
+          <h3>Get The Ingredient in your inbox</h3>
+          <p>One research-backed insight every Tuesday. No ads, no filler.</p>
+          <form class="subscribe-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Signed up!';this.querySelector('input').value='';">
+            <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="subscribe-footnote">Thousands of food scientists and enthusiasts read this. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagefoot">
+    <div class="container pagefoot-inner">
+      <span>&copy; The Ingredient 2026</span>
+      <span>
+        <a href="#">Archive</a> <span style="opacity:0.3">|</span> <a href="#">RSS</a> <span style="opacity:0.3">|</span> <a href="#">Twitter</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // ── Character reveal ──
+    (function() {
+      var el = document.getElementById('charReveal');
+      if (!el) return;
+      var text = el.textContent;
+      el.innerHTML = '';
+      var chars = [];
+      for (var i = 0; i < text.length; i++) {
+        var c = text[i];
+        var span = document.createElement('span');
+        span.textContent = c === ' ' ? '\u00A0' : c;
+        span.className = 'hidden';
+        span.style.transitionDelay = (i * 25) + 'ms';
+        el.appendChild(span);
+        chars.push(span);
+      }
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            chars.forEach(function(s) { setTimeout(function() { s.classList.add('visible'); }, 0); });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      observer.observe(el);
+    })();
+
+    // ── Post row scroll reveal ──
+    (function() {
+      var rows = document.querySelectorAll('.post-row');
+      if (!rows.length) return;
+      rows.forEach(function(r, i) {
+        r.classList.add('hidden');
+        r.style.transitionDelay = (i * 100) + 'ms';
+      });
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.remove('hidden');
+          }
+        });
+      }, { threshold: 0.1 });
+      rows.forEach(function(r) { observer.observe(r); });
+    })();
+  </script>
+</body>
+</html>
