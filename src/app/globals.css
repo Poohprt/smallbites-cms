@@ -166,29 +166,39 @@
 
 /* ── Hero ── */
 .hero {
-  @apply relative flex min-h-screen place-items-center overflow-hidden px-7 pt-[120px] pb-20 text-center;
+  @apply relative grid min-h-screen place-items-center overflow-hidden px-7 pt-[120px] pb-20 text-center;
 }
 
-.hero-overlay {
+.hero-bg-grid {
   @apply absolute inset-0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
+}
+
+.dark .hero-bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
 .hero-content {
-  @apply relative z-10 mx-auto max-w-[680px] text-white;
+  @apply relative z-10 mx-auto max-w-[680px];
 }
 
 .hero-label {
   @apply mb-6 inline-block rounded-full border px-4 py-1.5 text-[12px] font-semibold uppercase tracking-widest;
-  color: #fff;
-  border-color: #c95a41;
-  background: #c95a41;
+  color: #c95a41;
+  border-color: rgba(201, 90, 65, 0.25);
 }
 
 .hero h1 {
   @apply font-extrabold leading-[1.04] tracking-tighter;
   font-size: clamp(44px, 8vw, 88px);
-  color: #fff;
+  color: var(--foreground);
 }
 
 .hero p {
@@ -200,15 +210,27 @@
   @apply mt-9 flex flex-wrap justify-center gap-3;
 }
 
-.hero-btn {
-  color: #000 !important;
-  border-color: #000 !important;
+.hero-cta .btn-primary {
+  @apply rounded-lg px-8 py-3.5 text-[15px] font-semibold text-white transition-all duration-150;
+  background: #7a2e1e;
+}
+.hero-cta .btn-primary:hover {
+  background: #c95a41;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(201, 90, 65, 0.25);
 }
 
-.hero-btn:hover {
-  background: #c95a41 !important;
-  border-color: #c95a41 !important;
-  color: #fff !important;
+.hero-cta .btn-secondary {
+  @apply rounded-lg border px-8 py-3.5 text-[15px] font-medium transition-colors duration-200;
+  border-color: var(--border);
+  color: var(--muted-foreground);
+}
+.hero-cta .btn-secondary:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+  color: var(--foreground);
+}
+.dark .hero-cta .btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* ── Marquee ── */
@@ -242,7 +264,125 @@
 }
 
 
-/* ── About section ── */
+/* ── Post rows (editorial) ── */
+.post-row {
+  @apply grid border-b py-7;
+  grid-template-columns: 100px 1fr;
+  gap: 32px;
+  border-color: var(--border);
+}
+.post-row:first-child {
+  @apply border-t;
+  border-color: var(--border);
+}
+.post-row-meta {
+  @apply pt-1 text-[12px] font-semibold uppercase;
+  color: #c95a41;
+  letter-spacing: 0.04em;
+}
+.post-row-body h2 {
+  @apply mb-2 text-[20px] leading-snug tracking-tight;
+  font-weight: 640;
+}
+.post-row-body h2 a {
+  @apply transition-colors duration-200;
+  color: var(--foreground);
+}
+.post-row-body h2 a:hover {
+  color: #c95a41;
+}
+.post-row-excerpt {
+  @apply m-0 text-sm leading-relaxed;
+  max-width: 55ch;
+  color: var(--muted-foreground);
+}
+.post-row-tag {
+  @apply mt-3 inline-block rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wider;
+  border-color: var(--border);
+  color: var(--muted-foreground);
+}
+@media (max-width: 640px) {
+  .post-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .post-row-meta {
+    padding-top: 0;
+  }
+}
+
+/* ── About + subscribe ── */
+.about-section {
+  @apply border-t;
+  border-color: var(--border);
+}
+.about-grid {
+  @apply grid items-start;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.about-grid h2 {
+  @apply font-bold leading-tight tracking-tight;
+  font-size: clamp(28px, 3.5vw, 42px);
+  margin-bottom: 0;
+}
+.about-text {
+  @apply text-[15px] leading-relaxed;
+  margin-top: 20px;
+  color: var(--muted-foreground);
+}
+.subscribe-card {
+  @apply rounded-[20px] border;
+  padding: 40px;
+  background: rgba(201, 90, 65, 0.08);
+  border-color: var(--border);
+}
+.subscribe-card h3 {
+  @apply mb-2 text-[22px] font-bold tracking-tight;
+}
+.subscribe-card > p {
+  @apply m-0 text-sm leading-relaxed;
+  margin-bottom: 24px;
+  color: var(--muted-foreground);
+}
+.subscribe-form {
+  @apply flex flex-wrap gap-2;
+}
+.subscribe-form input {
+  @apply flex-1 rounded-lg border px-4 py-3 text-[15px] outline-none transition-colors;
+  min-width: 180px;
+  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+.dark .subscribe-form input {
+  background: rgba(255, 255, 255, 0.06);
+}
+.subscribe-form input::placeholder {
+  color: rgba(0, 0, 0, 0.25);
+}
+.dark .subscribe-form input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+.subscribe-form input:focus {
+  border-color: #c95a41;
+}
+.subscribe-form button {
+  @apply whitespace-nowrap rounded-lg px-6 py-3 text-[15px] font-semibold text-white transition-colors;
+  background: #7a2e1e;
+}
+.subscribe-form button:hover {
+  background: #c95a41;
+}
+.subscribe-footnote {
+  @apply mt-4 text-[12px];
+  color: var(--muted-foreground);
+}
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* ── Footer ── */
 .pagefoot {
