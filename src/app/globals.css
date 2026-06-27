@@ -5,31 +5,32 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --bg: #f5f5f7;
-  --fg: #1d1d1f;
-  --surface: #fff;
-  --muted-text: rgba(0, 0, 0, 0.5);
-  --border-light: rgba(0, 0, 0, 0.06);
+  --bg: #f4ede0;
+  --fg: #2b1f14;
+  --surface: #fdf8f2;
+  --muted-text: rgba(43, 31, 20, 0.5);
+  --border-light: rgba(43, 31, 20, 0.08);
   --container: 1120px;
+  --font-display: 'Playfair Display', Georgia, serif;
 
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
-  --card: #fff;
-  --card-foreground: #1d1d1f;
-  --popover: #fff;
-  --popover-foreground: #1d1d1f;
-  --primary: #7a2e1e;
+  --background: #f4ede0;
+  --foreground: #2b1f14;
+  --card: #fdf8f2;
+  --card-foreground: #2b1f14;
+  --popover: #fdf8f2;
+  --popover-foreground: #2b1f14;
+  --primary: #c95a41;
   --primary-foreground: #fff;
-  --secondary: #f0f0f2;
-  --secondary-foreground: #1d1d1f;
-  --muted: #f0f0f2;
-  --muted-foreground: rgba(0, 0, 0, 0.5);
+  --secondary: #ede4d4;
+  --secondary-foreground: #2b1f14;
+  --muted: #ede4d4;
+  --muted-foreground: rgba(43, 31, 20, 0.54);
   --accent: #c95a41;
   --accent-foreground: #fff;
   --destructive: #e74c3c;
   --destructive-foreground: #fff;
-  --border: rgba(0, 0, 0, 0.06);
-  --input: rgba(0, 0, 0, 0.06);
+  --border: rgba(43, 31, 20, 0.08);
+  --input: rgba(43, 31, 20, 0.08);
   --ring: #c95a41;
   --radius: 0.625rem;
   --chart-1: #c95a41;
@@ -63,7 +64,7 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 
@@ -104,7 +105,7 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
   }
 }
 
@@ -115,33 +116,45 @@
 
 /* ── Top nav ── */
 .topnav {
-  @apply fixed top-0 left-0 right-0 z-50 flex items-center justify-between border-b px-7 py-[18px];
-  background: rgba(245, 245, 247, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: var(--border);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(20px, 4vw, 56px);
+  height: 66px;
+  background: rgba(244, 237, 224, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(43, 31, 20, 0.08);
 }
 
 .dark .topnav {
   background: rgba(17, 17, 19, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .topnav-logo {
-  @apply text-[17px] font-bold tracking-tight;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
 }
 
 .topnav-logo em {
-  @apply not-italic;
+  font-style: normal;
   color: #c95a41;
 }
 
 .topnav nav {
-  @apply flex gap-7;
+  display: flex;
+  gap: 30px;
+  align-items: center;
 }
 
 .topnav nav a {
-  @apply text-[13px] tracking-wide transition-colors duration-200;
-  color: var(--muted-foreground);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+  color: rgba(43, 31, 20, 0.48);
 }
 
 .topnav nav a:hover {
@@ -150,11 +163,11 @@
 
 .topnav-cta {
   @apply rounded-md px-[18px] py-2 text-[13px] font-semibold text-white transition-colors duration-200;
-  background: #7a2e1e;
+  background: #c95a41;
 }
 
 .topnav-cta:hover {
-  background: #c95a41;
+  background: #7a2e1e;
 }
 
 @media (max-width: 640px) {
@@ -166,71 +179,86 @@
 
 /* ── Hero ── */
 .hero {
-  @apply relative grid min-h-screen place-items-center overflow-hidden px-7 pt-[120px] pb-20 text-center;
+  background: #f4ede0;
+  padding: 138px clamp(20px, 4vw, 56px) 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .hero-bg-grid {
-  @apply absolute inset-0;
+  position: absolute; inset: 0;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
-}
-
-.dark .hero-bg-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(201, 90, 65, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 90, 65, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 10%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 10%, transparent 76%);
 }
 
 .hero-content {
-  @apply relative z-10 mx-auto max-w-[680px];
-}
-
-.hero-label {
-  @apply mb-6 inline-block rounded-full border px-4 py-1.5 text-[12px] font-semibold uppercase tracking-widest;
-  color: #c95a41;
-  border-color: rgba(201, 90, 65, 0.25);
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .hero h1 {
-  @apply font-extrabold leading-[1.04] tracking-tighter;
-  font-size: clamp(44px, 8vw, 88px);
-  color: var(--foreground);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(52px, 7vw, 80px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: #2b1f14;
+  margin: 0 auto 22px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: #c95a41;
 }
 
 .hero p {
-  @apply mx-auto mt-5 max-w-[44ch] text-lg leading-relaxed;
-  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(43, 31, 20, 0.54);
+  max-width: 46ch;
+  margin: 0 auto 36px;
 }
 
 .hero-cta {
-  @apply mt-9 flex flex-wrap justify-center gap-3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .hero-cta .btn-primary {
-  @apply rounded-lg px-8 py-3.5 text-[15px] font-semibold text-white transition-all duration-150;
-  background: #7a2e1e;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #c95a41;
+  padding: 13px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 .hero-cta .btn-primary:hover {
-  background: #c95a41;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(201, 90, 65, 0.25);
+  background: #7a2e1e;
 }
 
 .hero-cta .btn-secondary {
-  @apply rounded-lg border px-8 py-3.5 text-[15px] font-medium transition-colors duration-200;
-  border-color: var(--border);
-  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(43, 31, 20, 0.54);
+  border: 1px solid rgba(43, 31, 20, 0.18);
+  padding: 13px 30px;
+  border-radius: 8px;
+  transition: border-color 0.2s, color 0.2s;
 }
 .hero-cta .btn-secondary:hover {
-  border-color: rgba(0, 0, 0, 0.3);
-  color: var(--foreground);
-}
-.dark .hero-cta .btn-secondary:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(43, 31, 20, 0.4);
+  color: #2b1f14;
 }
 
 /* ── Marquee ── */
@@ -266,48 +294,68 @@
 
 /* ── Post rows (editorial) ── */
 .post-row {
-  @apply grid border-b py-7;
-  grid-template-columns: 100px 1fr;
-  gap: 32px;
-  border-color: var(--border);
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 36px;
+  padding: 36px 0;
+  border-bottom: 1px solid rgba(43, 31, 20, 0.08);
 }
 .post-row:first-child {
-  @apply border-t;
-  border-color: var(--border);
+  border-top: 1px solid rgba(43, 31, 20, 0.1);
 }
 .post-row-meta {
-  @apply pt-1 text-[12px] font-semibold uppercase;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: #c95a41;
-  letter-spacing: 0.04em;
+}
+.post-row-meta .read-time {
+  font-weight: 400;
+  font-size: 12px;
+  color: rgba(43, 31, 20, 0.38);
+  margin-top: 4px;
+  text-transform: none;
+  letter-spacing: 0;
 }
 .post-row-body h2 {
-  @apply mb-2 text-[20px] leading-snug tracking-tight;
-  font-weight: 640;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #2b1f14;
+  margin: 0 0 10px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .post-row-body h2 a {
-  @apply transition-colors duration-200;
-  color: var(--foreground);
+  color: inherit;
+  transition: color 0.2s;
 }
 .post-row-body h2 a:hover {
   color: #c95a41;
 }
 .post-row-excerpt {
-  @apply m-0 text-sm leading-relaxed;
-  max-width: 55ch;
-  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(43, 31, 20, 0.54);
+  margin: 0;
 }
 .post-row-tag {
-  @apply mt-3 inline-block rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wider;
-  border-color: var(--border);
-  color: var(--muted-foreground);
+  display: inline-block;
+  margin-top: 11px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5d7a3a;
+  background: rgba(93, 122, 58, 0.1);
+  padding: 3px 11px;
+  border-radius: 999px;
 }
 @media (max-width: 640px) {
   .post-row {
     grid-template-columns: 1fr;
     gap: 8px;
-  }
-  .post-row-meta {
-    padding-top: 0;
   }
 }
 
@@ -386,18 +434,39 @@
 
 /* ── Footer ── */
 .pagefoot {
-  @apply border-t py-10 pb-16 text-[13px];
-  border-color: var(--border);
-  color: var(--muted-foreground);
+  background: #f4ede0;
+  border-top: 1px solid rgba(43, 31, 20, 0.09);
+  padding: 20px clamp(20px, 4vw, 56px) 48px;
+  color: rgba(43, 31, 20, 0.38);
+  font-size: 12px;
+}
+
+.pagefoot-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #2b1f14;
+  letter-spacing: -0.02em;
+}
+
+.pagefoot-logo em {
+  font-style: normal;
+  color: #c95a41;
 }
 
 .pagefoot-inner {
-  @apply flex flex-wrap items-center justify-between gap-4;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .pagefoot a {
-  color: var(--muted-foreground);
-  @apply transition-colors duration-200;
+  color: rgba(43, 31, 20, 0.38);
+  transition: color 0.2s;
 }
 
 .pagefoot a:hover {
