@@ -8,7 +8,7 @@ tags:
   - nextjs
   - cms
   - getting-started
-published: true
+published: false
 ---
 
 ## Welcome!

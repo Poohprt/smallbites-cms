@@ -11,7 +11,7 @@
   --muted-text: rgba(43, 31, 20, 0.5);
   --border-light: rgba(43, 31, 20, 0.08);
   --container: 1120px;
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
 
   --background: #f4ede0;
   --foreground: #2b1f14;
@@ -64,7 +64,7 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', 'Noto Sans Thai', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 
@@ -105,7 +105,7 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: 'DM Sans', 'Noto Sans Thai', system-ui, sans-serif;
   }
 }
 
@@ -120,20 +120,19 @@
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 clamp(20px, 4vw, 56px);
   height: 66px;
-  background: rgba(244, 237, 224, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(43, 31, 20, 0.08);
+  /* Darkest of the three creams: nav > article head > article body */
+  background: #e6d7bf;
+  border-bottom: 1px solid rgba(43, 31, 20, 0.12);
 }
 
 .dark .topnav {
-  background: rgba(17, 17, 19, 0.85);
+  background: #111113;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .topnav-logo {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 19px;
+  font-family: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
+  font-size: 23px;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--foreground);
@@ -151,10 +150,10 @@
 }
 
 .topnav nav a {
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  font-size: 17px;
+  letter-spacing: 0;
   transition: color 0.2s;
-  color: rgba(43, 31, 20, 0.48);
+  color: rgba(43, 31, 20, 0.68);
 }
 
 .topnav nav a:hover {
@@ -162,7 +161,7 @@
 }
 
 .topnav-cta {
-  @apply rounded-md px-[18px] py-2 text-[13px] font-semibold text-white transition-colors duration-200;
+  @apply rounded-md px-[18px] py-2 text-[17px] font-semibold text-white transition-colors duration-200;
   background: #c95a41;
 }
 
@@ -204,7 +203,7 @@
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
   font-size: clamp(52px, 7vw, 80px);
   font-weight: 800;
   line-height: 1.03;
@@ -213,8 +212,16 @@
   margin: 0 auto 22px;
 }
 
+/* Playfair's italic K and w are swashy and hard to read at a glance; DM Serif
+   Display keeps the same high-contrast look with plain letterforms. It only
+   ships in weight 400, so don't inherit 800 or the browser fakes the bold. */
 .hero h1 em {
+  font-family: 'DM Serif Display', 'Playfair Display', Georgia, serif;
+  font-size: 1.05em;
+  font-weight: 400;
   font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: #c95a41;
 }
 
@@ -234,7 +241,7 @@
 }
 
 .hero-cta .btn-primary {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: #fff;
   background: #c95a41;
@@ -319,7 +326,7 @@
   letter-spacing: 0;
 }
 .post-row-body h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
   font-size: 26px;
   font-weight: 700;
   color: #2b1f14;
@@ -438,11 +445,11 @@
   border-top: 1px solid rgba(43, 31, 20, 0.09);
   padding: 20px clamp(20px, 4vw, 56px) 48px;
   color: rgba(43, 31, 20, 0.38);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .pagefoot-logo {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
   font-size: 15px;
   font-weight: 800;
   color: #2b1f14;
@@ -474,13 +481,78 @@
 }
 
 /* ── Blog post ── */
-.blog-post article {
-  @apply mx-auto max-w-[680px];
+.blog-post {
+  padding-top: 66px; /* fixed nav height */
+  background: var(--surface);
+}
+
+.article-head {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(43, 31, 20, 0.08);
+}
+
+.article-col {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.article-head .article-col {
+  padding-top: clamp(32px, 4vw, 52px);
+  padding-bottom: clamp(36px, 4vw, 48px);
+}
+
+.article-col.prose {
+  padding-top: clamp(24px, 3vw, 36px);
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.article-back {
+  display: block;
+  width: fit-content;
+  margin-bottom: 32px;
+  font-size: 17px;
+  color: var(--muted-foreground);
+  transition: color 0.2s;
+}
+.article-back:hover {
+  color: #c95a41;
+}
+
+.article-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5d7a3a;
+  background: rgba(93, 122, 58, 0.12);
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .article-head .article-col {
+    max-width: 820px;
+    text-align: center;
+  }
+  .article-back {
+    margin-inline: auto;
+  }
+}
+
+.blog-post h1,
+.blog-post .prose h2 {
+  font-family: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
+  font-variant-numeric: lining-nums;
 }
 
 .blog-post h1 {
-  @apply mb-4 font-extrabold leading-tight tracking-tight;
-  font-size: clamp(32px, 5vw, 48px);
+  @apply mb-4 font-bold leading-tight tracking-tight;
+  font-size: clamp(28px, 4vw, 42px);
+  text-wrap: balance;
 }
 
 .blog-post .prose {
@@ -489,7 +561,7 @@
 }
 
 .blog-post .prose h2 {
-  @apply mt-10 mb-3 text-2xl font-bold;
+  @apply mt-12 mb-3 text-[26px] font-bold;
 }
 
 .blog-post .prose h3 {
@@ -536,8 +608,50 @@
   @apply pl-6;
 }
 
+/* Tailwind's reset strips list markers */
+.blog-post .prose ul {
+  list-style: disc;
+}
+
+.blog-post .prose ol {
+  list-style: decimal;
+}
+
 .blog-post .prose li {
   @apply my-1.5;
+}
+
+.blog-post .prose li::marker {
+  color: #c95a41;
+}
+
+.blog-post .prose table {
+  @apply my-6 w-full text-[15px];
+  border-collapse: collapse;
+  line-height: 1.6;
+}
+
+.blog-post .prose th,
+.blog-post .prose td {
+  padding: 11px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(43, 31, 20, 0.1);
+}
+
+.blog-post .prose th {
+  @apply font-semibold;
+  border-bottom: 2px solid rgba(43, 31, 20, 0.22);
+}
+
+@media (max-width: 640px) {
+  .blog-post .prose table {
+    @apply text-[14px];
+  }
+  .blog-post .prose th,
+  .blog-post .prose td {
+    padding: 9px 7px;
+  }
 }
 
 .blog-post .prose img {
@@ -599,4 +713,28 @@
 
 .admin-page-title {
   @apply mb-8 text-[28px] font-bold tracking-tight;
+}
+
+/* ── Thai typography ──
+   Thai stacks vowels and tone marks above/below the line, so tight leading
+   clips them, and negative tracking collides the glyphs. */
+html[lang="th"] .hero p,
+html[lang="th"] .post-row-excerpt {
+  line-height: 1.85;
+}
+html[lang="th"] .post-row-body h2 {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+html[lang="th"] .blog-post h1 {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+html[lang="th"] .blog-post .prose {
+  line-height: 1.9;
+}
+html[lang="th"] .blog-post .prose h2,
+html[lang="th"] .blog-post .prose h3 {
+  line-height: 1.5;
+  letter-spacing: 0;
 }

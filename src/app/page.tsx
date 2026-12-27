@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { getPublishedPosts } from "@/lib/posts"
+import { readingMinutes } from "@/lib/utils"
 
 export default function Home() {
   const posts = getPublishedPosts()
@@ -12,8 +13,8 @@ export default function Home() {
           SmallBites<em>.</em>
         </span>
         <nav>
-          <a href="#latest">Posts</a>
-          <a href="#about">About</a>
+          <a href="#latest">บทความ</a>
+          <a href="#about">เกี่ยวกับเรา</a>
         </nav>
       </header>
 
@@ -22,16 +23,13 @@ export default function Home() {
         <section className="hero">
           <div className="hero-bg-grid" aria-hidden="true" />
           <div className="hero-content">
-            <h1>
+            <h1 lang="en">
               Bite-sized<br />
-              <em>food science.</em>
+              <em>Knowledge.</em>
             </h1>
-            <p>
-              Clear, evidence-backed writing on functional food, gut health, and
-              the science behind what we eat.
-            </p>
+            <p>ความรู้ฉบับย่อยง่าย</p>
             <div className="hero-cta">
-              <a href="#latest" className="btn-primary">Read the posts</a>
+              <a href="#latest" className="btn-primary">อ่านบทความ</a>
             </div>
           </div>
         </section>
@@ -49,14 +47,14 @@ export default function Home() {
               borderTop: "1px solid rgba(43,31,20,.1)",
             }}>
               <span style={{
-                fontFamily: "'DM Sans', system-ui, sans-serif",
+                fontFamily: "'DM Sans', 'Noto Sans Thai', system-ui, sans-serif",
                 fontSize: 11,
                 fontWeight: 600,
                 letterSpacing: "0.11em",
                 textTransform: "uppercase",
                 color: "rgba(43,31,20,.36)",
               }}>
-                Latest Issues
+                บทความล่าสุด
               </span>
             </div>
 
@@ -64,18 +62,17 @@ export default function Home() {
             <div id="latest">
               {posts.length === 0 ? (
                 <p style={{ padding: "48px 0", color: "rgba(43,31,20,.38)", fontSize: 14 }}>
-                  No posts yet.
+                  ยังไม่มีบทความ
                 </p>
               ) : (
                 posts.map((post, i) => {
-                  const wordCount = post.content.split(/\s+/).length
-                  const readMin = Math.max(1, Math.ceil(wordCount / 200))
+                  const readMin = readingMinutes(post.content)
                   const issueNum = posts.length - i
                   return (
                     <article className="post-row" key={post.slug}>
                       <div className="post-row-meta">
                         #{issueNum}
-                        <div className="read-time">{readMin} min read</div>
+                        <div className="read-time">อ่าน {readMin} นาที</div>
                       </div>
                       <div className="post-row-body">
                         <h2>
